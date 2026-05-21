@@ -28,6 +28,38 @@
             position: relative;
         }
 
+        /* Centered Header Banner with Double Lines */
+        .header-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .banner-title {
+            font-size: 13px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            white-space: nowrap;
+            opacity: 0.7;
+        }
+
+        .parallel-line {
+            flex-grow: 1;
+            height: 5px;
+            background-image: linear-gradient(
+                to bottom,
+                #555 0%, #555 1px,
+                transparent 1px, transparent 3px,
+                #555 3px, #555 4px
+            );
+            opacity: 0.6;
+        }
+
         /* Balanced Header Layout Row */
         .set-header-zone {
             display: flex;
@@ -77,7 +109,7 @@
             position: relative;
         }
 
-        input[type="text"], textarea, select {
+        input[type="text"], textarea, select, input[type="number"] {
             padding: 10px;
             border: 1px solid #555;
             border-radius: 4px;
@@ -114,11 +146,11 @@
         button.danger:hover {
             background-color: #c0392b;
         }
-        
+
         button.secondary {
             background-color: #34495e;
         }
-        
+
         button.secondary:hover {
             background-color: #2c3e50;
         }
@@ -299,6 +331,53 @@
             border-radius: 4px;
             border: 1px solid #444;
             z-index: 5;
+            overflow: hidden; /* Contains background grid lines */
+        }
+
+        #selection-box {
+            position: absolute;
+            background-color: rgba(52, 152, 219, 0.3);
+            border: 1px solid #3498db;
+            z-index: 100;
+            pointer-events: none;
+            display: none;
+        }
+
+        /* Metronome Grid System */
+        .grid-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .grid-hypermeasure-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .grid-measure-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.045);
+        }
+        .grid-line-label {
+            position: absolute;
+            top: 4px;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 600;
+            color: #777777;
+            background-color: rgba(18, 18, 18, 0.85);
+            padding: 0 4px;
+            border-radius: 2px;
+            pointer-events: none;
         }
 
         /* Tab Dropping directly underneath graph border */
@@ -319,6 +398,91 @@
         }
         .add-section-tab-btn:hover {
             background-color: #45a049;
+        }
+
+        #duplicate-section-btn {
+            left: 135px; /* Offset next to the add button */
+            background-color: #f39c12;
+        }
+        #duplicate-section-btn:hover {
+            background-color: #e67e22;
+        }
+
+        #undo-btn {
+            left: 285px; /* Offset next to duplicate button */
+            background-color: #34495e;
+        }
+        #undo-btn:hover {
+            background-color: #2c3e50;
+        }
+
+        /* BPM display configuration */
+        .bpm-controls-wrapper {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px 0 0;
+            color: #aaa;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .icon-btn:hover {
+            color: #fff;
+            background-color: transparent;
+            transform: rotate(45deg);
+        }
+
+        /* Audio Toggle Button Styling */
+        .metronome-toggle-btn, .loop-toggle-btn {
+            background: none;
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: #aaa;
+            cursor: pointer;
+            padding: 3px 7px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+        }
+        .metronome-toggle-btn:hover, .loop-toggle-btn:hover {
+            color: #fff;
+            border-color: #888;
+            background-color: rgba(255,255,255,0.05);
+            transform: none;
+        }
+        .metronome-toggle-btn.active {
+            color: #4CAF50;
+            border-color: #4CAF50;
+            background-color: rgba(76,175,80,0.1);
+        }
+        .loop-toggle-btn.active {
+            color: #3498db;
+            border-color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        .metronome-toggle-btn svg, .loop-toggle-btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            fill: currentColor;
         }
 
         #playhead {
@@ -343,22 +507,47 @@
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 11px;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
             box-sizing: border-box;
             border-right: 1px solid rgba(255,255,255,0.2);
-            overflow: hidden;
-            white-space: nowrap;
+            overflow: hidden; /* Truncates long text smoothly inside bar bounds */
+            white-space: nowrap; /* Disables wrapping into multiline fields */
             cursor: pointer;
             border-radius: 3px;
-            transition: transform 0.1s ease-out;
+            text-align: center;
+            transition: left 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+                        width 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+                        transform 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+                        filter 0.1s ease-out;
+            z-index: 5;
+        }
+
+        .section-bar.selected {
+            box-shadow: inset 0 0 0 2px #ffffff, 0 4px 15px rgba(255,255,255,0.4);
+            z-index: 45;
+            filter: brightness(1.2);
+            overflow: visible; /* Allows gear buttons and handles to sit outside safely when selected */
+        }
+
+        /* Class rule applied during dragging to disable animations for immediate mouse response */
+        .section-bar.is-moving {
+            transition: none !important;
+            z-index: 100 !important;
+            opacity: 0.85;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-bar.is-duplicating {
+            opacity: 0.5 !important;
+            pointer-events: none !important; /* Forces mousedown onto the timeline beneath it */
         }
 
         .section-bar:first-of-type {
             border-top-left-radius: 3px;
             border-bottom-left-radius: 3px;
         }
-        
+
         .section-bar:last-of-type {
             border-top-right-radius: 3px;
             border-bottom-right-radius: 3px;
@@ -373,61 +562,86 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
+            width: 100%;
             max-width: 100%;
             padding: 0 12px;
             pointer-events: none;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         .section-name-label {
+            width: 100%;
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            white-space: nowrap;
+            display: block;
         }
 
         .edit-gear-btn {
-            background: rgba(0, 0, 0, 0.5);
-            border: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #252525;
+            border: 1px solid rgba(255, 255, 255, 0.6);
             color: white;
-            border-radius: 3px;
-            padding: 1px 6px;
+            border-radius: 4px;
+            padding: 2px 7px;
             font-size: 10px;
-            font-weight: normal;
+            font-weight: 600;
             cursor: pointer;
             pointer-events: auto;
-            display: inline-block;
+            z-index: 60;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
             text-shadow: none;
+            white-space: nowrap;
+        }
+
+        .edit-gear-btn.float-top {
+            bottom: calc(100% + 5px);
+        }
+
+        .edit-gear-btn.float-bottom {
+            top: calc(100% + 5px);
         }
 
         .edit-gear-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
+            background: #4CAF50;
+            border-color: #ffffff;
         }
 
         .resize-handle {
             position: absolute;
-            right: 0;
             top: 0;
             bottom: 0;
-            width: 12px;
+            width: 10px;
             background-color: rgba(255, 255, 255, 0.25);
             cursor: ew-resize;
             transition: background-color 0.2s;
-            z-index: 5;
+            z-index: 55;
             display: flex;
             align-items: center;
             justify-content: center;
             pointer-events: auto;
         }
 
+        .resize-handle.resize-left {
+            left: 0;
+        }
+
+        .resize-handle.resize-right {
+            right: 0;
+        }
+
         .resize-handle::after {
             content: "||";
-            color: rgba(255,255,255,0.6);
-            font-size: 10px;
+            color: rgba(255,255,255,0.7);
+            font-size: 8px;
             letter-spacing: -1px;
         }
 
         .resize-handle:hover {
-            background-color: rgba(255, 255, 255, 0.5);
+            background-color: rgba(255, 255, 255, 0.55);
         }
 
         .highlighted-word {
@@ -457,9 +671,9 @@
             flex-direction: column;
             gap: 15px;
         }
-        
+
         .modal.wide-modal {
-            width: 750px;
+            width: 800px;
             max-height: 85vh;
         }
 
@@ -483,7 +697,7 @@
             background-color: #121212;
             color: white;
         }
-        
+
         .modal input[type="color"] {
             padding: 2px;
             height: 40px;
@@ -506,7 +720,7 @@
             margin-bottom: 10px;
         }
 
-        .song-manager-row {
+        .song-manager-row, .tempo-manager-row {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -516,25 +730,65 @@
             border: 1px solid #444;
         }
 
-        .song-manager-row input {
+        .tempo-manager-row {
+            flex-wrap: wrap;
+        }
+
+        .song-manager-row input, .tempo-manager-row input {
             padding: 8px;
             font-size: 14px;
             border: 1px solid #555;
             border-radius: 4px;
             background-color: #121212;
             color: white;
+            min-width: 0;
         }
 
-        .song-row-title {
-            flex: 1.2;
-        }
+        .song-row-title { flex: 1.2; }
+        .song-row-url { flex: 2; }
 
-        .song-row-url {
-            flex: 2;
-        }
+        .tempo-col { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #888; }
 
         #file-input {
             display: none;
+        }
+
+        /* Fullscreen mode */
+        body.fullscreen-mode {
+            padding: 0;
+            background-color: #1e1e1e;
+        }
+        body.fullscreen-mode .container {
+            max-width: 100%;
+            border-radius: 0;
+            min-height: 100vh;
+            box-shadow: none;
+            box-sizing: border-box;
+        }
+
+        /* Fullscreen toggle button */
+        .fullscreen-btn {
+            background: #444;
+            border: none;
+            border-radius: 4px;
+            color: #ccc;
+            cursor: pointer;
+            padding: 9px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, color 0.2s;
+            flex-shrink: 0;
+        }
+        .fullscreen-btn:hover {
+            background: #555;
+            color: #fff;
+            transform: none;
+        }
+        .fullscreen-btn svg {
+            width: 16px;
+            height: 16px;
+            display: block;
         }
 
         @media (max-width: 768px) {
@@ -567,24 +821,47 @@
                 flex-direction: column;
                 align-items: stretch;
             }
+            .bpm-controls-wrapper {
+                position: relative;
+                top: 0;
+                justify-content: flex-end;
+                width: 100%;
+                padding-bottom: 10px;
+            }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <div class="header-banner">
+        <div class="parallel-line"></div>
+        <span class="banner-title">ChorusVerse</span>
+        <div class="parallel-line"></div>
+    </div>
+
     <div class="set-header-zone">
         <div class="set-title-container" id="set-title-wrapper">
-            </div>
+        </div>
         <div class="song-selector-container">
             <select id="song-playlist-dropdown" onchange="switchSongTrack(this.value)">
-                </select>
-            
+            </select>
+
             <button id="manage-songs-trigger" class="secondary" onclick="openSongsManagerModal()" style="display: none;">Manage Songs</button>
-            
+
             <button id="toggle-edit-btn" class="edit-toggle-btn" onclick="toggleEditMode()">Edit Mode</button>
-            
+
             <button class="hamburger-btn" onclick="toggleHamburgerMenu(event)">&#9776;</button>
+            <button class="fullscreen-btn" id="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">
+                <svg id="fs-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                    <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+                </svg>
+                <svg id="fs-icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/>
+                    <line x1="10" y1="14" x2="3" y2="21"/><line x1="14" y1="10" x2="21" y2="3"/>
+                </svg>
+            </button>
             <div class="hamburger-dropdown" id="hamburger-menu-box">
                 <button onclick="saveToFile()">Save (.musicset)</button>
                 <button onclick="document.getElementById('file-input').click()">Load File</button>
@@ -610,7 +887,7 @@
                         <span>Load Set</span>
                     </div>
                 </div>
-                
+
                 <div id="player"></div>
             </div>
         </div>
@@ -625,9 +902,31 @@
 
     <div class="timeline-wrapper-block">
         <div class="timeline-container" id="timeline">
+            <div id="selection-box"></div>
+            <div id="timeline-grid" class="grid-container"></div>
             <div id="playhead"></div>
-            </div>
+        </div>
         <button id="add-section-btn" class="add-section-tab-btn" onclick="openModal()" style="display: none;">+ Add Section</button>
+        <button id="duplicate-section-btn" class="add-section-tab-btn" onclick="triggerDuplicate()" style="display: none;">Duplicate Section</button>
+        <button id="undo-btn" class="add-section-tab-btn" onclick="triggerUndo()" style="display: none;">Undo</button>
+
+        <div class="bpm-controls-wrapper">
+            <button class="loop-toggle-btn" id="loop-toggle-btn" onclick="toggleLoop()" title="Loop Selected Sections">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+                </svg>
+                <span id="loop-btn-label">Loop Off</span>
+            </button>
+            <button class="metronome-toggle-btn" id="metronome-toggle-btn" onclick="toggleMetronomeSound()" title="Toggle Metronome Click">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 22 L9.5 3 L14.5 3 L19 22 Z" stroke-linejoin="round"/>
+                    <line x1="6" y1="6" x2="12" y2="20" stroke-width="1.6"/>
+                </svg>
+                <span id="metronome-btn-label">Off</span>
+            </button>
+            <span id="current-bpm-display">-- BPM, -/-</span>
+            <button class="icon-btn" onclick="openTempoModal()" title="Metronome Settings">⚙️</button>
+        </div>
     </div>
 </div>
 
@@ -635,23 +934,23 @@
     <div class="modal">
         <h2 id="modal-title">Edit Section</h2>
         <input type="hidden" id="section-id">
-        
+
         <label>
             Section Name (e.g., Intro, Chorus)
             <input type="text" id="section-name" placeholder="Chorus">
         </label>
-        
+
         <div style="display: flex; gap: 10px;">
             <label style="flex: 1;">
                 Start Time (seconds)
-                <input type="number" id="section-start" min="0" step="1">
+                <input type="number" id="section-start" step="1">
             </label>
             <label style="flex: 1;">
                 End Time (seconds)
-                <input type="number" id="section-end" min="0" step="1">
+                <input type="number" id="section-end" step="1">
             </label>
         </div>
-        
+
         <div style="display: flex; gap: 10px;">
             <label style="flex: 1;">
                 Bar Color
@@ -670,12 +969,12 @@
                 </select>
             </label>
         </div>
-        
+
         <label>
             Lyrics
             <textarea id="section-lyrics" rows="4" placeholder="Enter lyrics for this section..."></textarea>
         </label>
-        
+
         <div class="modal-buttons">
             <button class="danger" id="delete-btn" onclick="deleteSection()">Delete</button>
             <div>
@@ -689,15 +988,33 @@
 <div class="modal-overlay" id="songs-manager-modal">
     <div class="modal wide-modal">
         <h2>Manage Set Songs</h2>
-        
+
         <div class="song-manager-list" id="song-manager-rows-container">
-            </div>
+        </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
             <button class="secondary" onclick="addBlankSongRow()">+ Add New Song</button>
             <div style="display: flex; gap: 10px;">
                 <button style="background-color: #555;" onclick="closeSongsManagerModal()">Cancel</button>
                 <button onclick="saveSongsManagerChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="tempo-modal">
+    <div class="modal wide-modal">
+        <h2>Metronome & Grid Setup</h2>
+        <p style="color: #ccc; font-size: 13px; margin-top: 0;">Define tempo regions to map bars accurately onto the timeline.</p>
+
+        <div class="song-manager-list" id="tempo-rows-container">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+            <button class="secondary" onclick="addTempoRow()">+ Add Tempo Region</button>
+            <div style="display: flex; gap: 10px;">
+                <button style="background-color: #555;" onclick="closeTempoModal()">Cancel</button>
+                <button onclick="saveTempoSettings()">Save Settings</button>
             </div>
         </div>
     </div>
@@ -715,6 +1032,9 @@
                 title: "Default Initial Track",
                 url: "",
                 duration: 300,
+                tempoRegions: [
+                    { id: "t1", bpm: 120, beatsPerMeasure: 4, startTime: 0, endTime: 300 }
+                ],
                 sections: [
                     { id: 101, name: "Intro", startTime: 0, endTime: 15, color: "#9b59b6", heightLevel: -2, lyrics: "Welcome to the track\nmusic training application setup" },
                     { id: 102, name: "Verse 1", startTime: 15, endTime: 45, color: "#3498db", heightLevel: 0, lyrics: "Paste your favourite song layout right here\nand start singing along immediately" },
@@ -724,12 +1044,288 @@
         }
     };
 
+    let selectedSectionIds = new Set();
     let player;
     let playheadInterval;
-    
+
+    // Loop Tracking
+    let isLooping = false;
+    function toggleLoop() {
+        isLooping = !isLooping;
+        const btn = document.getElementById('loop-toggle-btn');
+        const label = document.getElementById('loop-btn-label');
+        if (isLooping) {
+            btn.classList.add('active');
+            label.textContent = selectedSectionIds.size > 0 ? 'Loop On' : 'Loop Song';
+        } else {
+            btn.classList.remove('active');
+            label.textContent = 'Loop Off';
+        }
+    }
+
+    // Timeline Selection Box State
+    let selectionBox = { active: false, startX: 0, startY: 0, endX: 0, endY: 0 };
+
+    // --- METRONOME AUDIO ENGINE ---
+    let audioCtx = null;
+    let metronomeEnabled = false;
+    let scheduledBeatsMap = new Set();
+    const scheduleAheadTime = 0.150;
+
+    const workerCode = `
+        let timerId = null;
+        const tickInterval = 25;
+        self.onmessage = function(e) {
+            if (e.data.action === "start") {
+                if (timerId) clearInterval(timerId);
+                timerId = setInterval(() => { self.postMessage({ type: "tick" }); }, tickInterval);
+            } else if (e.data.action === "stop") {
+                if (timerId) clearInterval(timerId);
+                timerId = null;
+            }
+        };
+    `;
+    const metronomeWorker = new Worker(URL.createObjectURL(new Blob([workerCode], { type: 'application/javascript' })));
+    metronomeWorker.onmessage = function(e) {
+        if (e.data.type === "tick") processMetronomeSchedulerQueue();
+    };
+
+    function toggleMetronomeSound() {
+        metronomeEnabled = !metronomeEnabled;
+        const btn = document.getElementById('metronome-toggle-btn');
+        const label = document.getElementById('metronome-btn-label');
+        if (metronomeEnabled) {
+            btn.classList.add('active');
+            label.textContent = 'On';
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            else if (audioCtx.state === 'suspended') audioCtx.resume();
+        } else {
+            btn.classList.remove('active');
+            label.textContent = 'Off';
+            scheduledBeatsMap.clear();
+        }
+    }
+
+    function triggerScheduledMetronomeBeep(isMeasureStart, hardwareAudioTimestamp) {
+        if (!audioCtx || hardwareAudioTimestamp < audioCtx.currentTime) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(isMeasureStart ? 1000 : 600, hardwareAudioTimestamp);
+            osc.type = 'sine';
+            gainNode.gain.setValueAtTime(0.15, hardwareAudioTimestamp);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, hardwareAudioTimestamp + 0.08);
+            osc.start(hardwareAudioTimestamp);
+            osc.stop(hardwareAudioTimestamp + 0.09);
+        } catch (e) {}
+    }
+
+    function processMetronomeSchedulerQueue() {
+        if (!player || typeof player.getPlayerState !== 'function' || player.getPlayerState() !== 1) return;
+        if (!audioCtx || !metronomeEnabled) return;
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong || !activeSong.tempoRegions || activeSong.tempoRegions.length === 0) return;
+        const ytTime = player.getCurrentTime();
+        activeSong.tempoRegions.forEach(region => {
+            const beatDuration = 60 / region.bpm;
+            const scanStart = Math.max(region.startTime, ytTime);
+            const scanEnd = Math.min(region.endTime, ytTime + scheduleAheadTime);
+            if (scanStart > scanEnd) return;
+            const initialBeatIndex = Math.floor((scanStart - region.startTime) / beatDuration);
+            let currentIdx = initialBeatIndex;
+            while (true) {
+                const exactBeatSongTime = region.startTime + (currentIdx * beatDuration);
+                if (exactBeatSongTime > scanEnd) break;
+                if (exactBeatSongTime >= scanStart) {
+                    const uniqueBeatId = `${region.id}_${currentIdx}`;
+                    if (!scheduledBeatsMap.has(uniqueBeatId)) {
+                        const timeDelta = exactBeatSongTime - ytTime;
+                        const hwTime = audioCtx.currentTime + timeDelta;
+                        const isMeasureStart = (currentIdx % region.beatsPerMeasure === 0);
+                        triggerScheduledMetronomeBeep(isMeasureStart, hwTime);
+                        scheduledBeatsMap.add(uniqueBeatId);
+                    }
+                }
+                currentIdx++;
+            }
+        });
+        if (scheduledBeatsMap.size > 100) {
+            scheduledBeatsMap.forEach(beatId => {
+                const splitIndex = beatId.lastIndexOf('_');
+                if (splitIndex === -1) return;
+                const rId = beatId.substring(0, splitIndex);
+                const bIdx = parseInt(beatId.substring(splitIndex + 1));
+                const region = activeSong.tempoRegions.find(r => r.id === rId);
+                if (region) {
+                    const t = region.startTime + (bIdx * (60 / region.bpm));
+                    if (t < ytTime - 2.0) scheduledBeatsMap.delete(beatId);
+                }
+            });
+        }
+    }
+
+    // Undo Tracking
+    let historyStack = [];
+    const MAX_HISTORY = 30;
+
+    function saveStateToHistory() {
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong) return;
+
+        historyStack.push({
+            sections: JSON.parse(JSON.stringify(activeSong.sections)),
+            tempoRegions: activeSong.tempoRegions ? JSON.parse(JSON.stringify(activeSong.tempoRegions)) : []
+        });
+
+        if (historyStack.length > MAX_HISTORY) {
+            historyStack.shift();
+        }
+    }
+
+    function triggerUndo() {
+        if (!appState.isEditMode || historyStack.length === 0) return;
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong) return;
+
+        const prevState = historyStack.pop();
+        activeSong.sections = prevState.sections;
+        if (prevState.tempoRegions) activeSong.tempoRegions = prevState.tempoRegions;
+
+        selectSection(null); // Clear selections to prevent ghost interfaces
+        renderTimeline(true);
+        if (player && player.getCurrentTime) {
+            updateBpmDisplay(player.getCurrentTime(), activeSong);
+        }
+    }
+
     // Drag Tracking Global Variables
     let isDragging = false;
+    let hasModifiedDuringDrag = false; 
     let dragSectionId = null;
+    let dragMode = null; 
+    let dragStartOffsetSeconds = 0;
+    let lastRenderedTimelineState = ""; 
+
+    // Duplication Global Trackers
+    let isPlacingDuplicate = false;
+    window.lastMouseX = window.innerWidth / 2;
+
+    window.addEventListener('mousemove', (e) => {
+        window.lastMouseX = e.clientX;
+    });
+
+    function dropDuplicate(e) {
+        if (!isPlacingDuplicate) return;
+
+        if (e && e.target && e.target.id === 'duplicate-section-btn') return;
+
+        isPlacingDuplicate = false;
+        isDragging = false;
+        hasModifiedDuringDrag = false;
+
+        selectedSectionIds.forEach(id => {
+            const movingBarEl = document.getElementById(`section-bar-${id}`);
+            if (movingBarEl) {
+                movingBarEl.classList.remove('is-duplicating', 'is-moving');
+            }
+        });
+
+        dragSectionId = null;
+        dragMode = null;
+
+        const activeSong = appState.songs[appState.currentSongId];
+        if (activeSong) {
+            let currentPointer = 0;
+            activeSong.sections.forEach(s => {
+                let d = s.endTime - s.startTime;
+                s.startTime = currentPointer;
+                s.endTime = currentPointer + d;
+                currentPointer = s.endTime;
+            });
+        }
+
+        renderTimeline(true);
+
+        if (e) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+    }
+
+    window.addEventListener('mousedown', dropDuplicate, true); 
+    window.addEventListener('touchstart', dropDuplicate, {capture: true, passive: false});
+
+    // --- Select and UI Management ---
+    function selectSection(id, additive = false) {
+        if (id === null) {
+            selectedSectionIds.clear();
+        } else {
+            if (!additive && !selectedSectionIds.has(id)) {
+                selectedSectionIds.clear();
+            }
+            selectedSectionIds.add(id);
+        }
+        renderTimeline();
+    }
+
+    // --- Duplication Logic ---
+    function triggerDuplicate() {
+        if (!appState.isEditMode) return;
+        if (selectedSectionIds.size === 0) {
+            alert("Please select at least one section bar first to duplicate it.");
+            return;
+        }
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong) return;
+
+        saveStateToHistory(); 
+
+        let newIds = [];
+        let duplicates = [];
+        
+        // Preserve order while duplicating
+        activeSong.sections.forEach(original => {
+            if (selectedSectionIds.has(original.id)) {
+                const newId = Date.now() + Math.random(); 
+                duplicates.push({
+                    ...original,
+                    id: newId,
+                    name: original.name + " (Copy)"
+                });
+                newIds.push(newId);
+            }
+        });
+
+        activeSong.sections.push(...duplicates);
+
+        selectedSectionIds.clear();
+        newIds.forEach(id => selectedSectionIds.add(id));
+
+        isDragging = true;
+        hasModifiedDuringDrag = true; 
+        dragSectionId = newIds[0]; 
+        dragMode = 'move';
+        isPlacingDuplicate = true;
+        
+        const firstDup = duplicates[0];
+        const duration = firstDup.endTime - firstDup.startTime;
+        dragStartOffsetSeconds = duration / 2; 
+
+        renderTimeline(true);
+
+        newIds.forEach(id => {
+            const movingBarEl = document.getElementById(`section-bar-${id}`);
+            if (movingBarEl) {
+                movingBarEl.classList.add('is-duplicating', 'is-moving');
+            }
+        });
+
+        if (window.lastMouseX !== undefined && typeof window.onmousemove === 'function') {
+            window.onmousemove({ clientX: window.lastMouseX });
+        }
+    }
 
     // --- YouTube API Integration ---
     const tag = document.createElement('script');
@@ -742,11 +1338,11 @@
             host: 'https://www.youtube-nocookie.com',
             height: '100%',
             width: '100%',
-            videoId: '', 
-            playerVars: { 
-                'rel': 0, 
+            videoId: '',
+            playerVars: {
+                'rel': 0,
                 'showinfo': 0,
-                'origin': window.location.protocol === 'file:' ? '*' : window.location.origin 
+                'origin': window.location.protocol === 'file:' ? '*' : window.location.origin
             },
             events: {
                 'onReady': onPlayerReady,
@@ -761,17 +1357,143 @@
         renderTimeline();
         setupGlobalDragEvents();
         setupGlobalKeyboardShortcuts();
+        setupSelectionBoxEvents();
+    }
+
+    function setupSelectionBoxEvents() {
+        const timeline = document.getElementById('timeline');
+        
+        timeline.addEventListener('mousedown', (e) => {
+            if (isPlacingDuplicate) return;
+
+            // Allow rectangle select on background in both edit and non-edit mode
+            if (e.target === timeline || e.target.id === 'timeline-grid' || e.target.classList.contains('grid-measure-line') || e.target.classList.contains('grid-hypermeasure-line')) {
+                selectionBox.active = true;
+                const rect = timeline.getBoundingClientRect();
+                selectionBox.startX = e.clientX - rect.left;
+                selectionBox.startY = e.clientY - rect.top;
+                selectionBox.endX = selectionBox.startX;
+                selectionBox.endY = selectionBox.startY;
+                updateSelectionBoxDOM();
+
+                if (!e.shiftKey) {
+                    selectedSectionIds.clear();
+                    if (isLooping) {
+                        document.getElementById('loop-btn-label').textContent = 'Loop Song';
+                    }
+                    renderTimeline(true);
+                }
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (selectionBox.active) {
+                const rect = timeline.getBoundingClientRect();
+                selectionBox.endX = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+                selectionBox.endY = Math.max(0, Math.min(e.clientY - rect.top, rect.height));
+                updateSelectionBoxDOM();
+                computeBoxSelection();
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (selectionBox.active) {
+                selectionBox.active = false;
+                updateSelectionBoxDOM();
+                // If loop is on but drag ended with nothing selected, turn loop off
+                if (isLooping) {
+                    document.getElementById('loop-btn-label').textContent = selectedSectionIds.size > 0 ? 'Loop On' : 'Loop Song';
+                }
+                renderTimeline(true);
+            }
+        });
+    }
+
+    function updateSelectionBoxDOM() {
+        const el = document.getElementById('selection-box');
+        if (!selectionBox.active) {
+            el.style.display = 'none';
+            return;
+        }
+        el.style.display = 'block';
+        const left = Math.min(selectionBox.startX, selectionBox.endX);
+        const top = Math.min(selectionBox.startY, selectionBox.endY);
+        const width = Math.abs(selectionBox.startX - selectionBox.endX);
+        const height = Math.abs(selectionBox.startY - selectionBox.endY);
+        el.style.left = left + 'px';
+        el.style.top = top + 'px';
+        el.style.width = width + 'px';
+        el.style.height = height + 'px';
+    }
+
+    function computeBoxSelection() {
+        const left = Math.min(selectionBox.startX, selectionBox.endX);
+        const right = Math.max(selectionBox.startX, selectionBox.endX);
+        const timelineWidth = document.getElementById('timeline').getBoundingClientRect().width;
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong) return;
+
+        const minTime = (left / timelineWidth) * activeSong.duration;
+        const maxTime = (right / timelineWidth) * activeSong.duration;
+
+        activeSong.sections.forEach(sec => {
+            if (sec.startTime < maxTime && sec.endTime > minTime) {
+                selectedSectionIds.add(sec.id);
+            } else {
+                selectedSectionIds.delete(sec.id);
+            }
+        });
+        renderTimeline();
     }
 
     function onPlayerStateChange(event) {
         if (event.data == YT.PlayerState.PLAYING) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            else if (audioCtx.state === 'suspended') audioCtx.resume();
+            metronomeWorker.postMessage({ action: "start" });
             const duration = player.getDuration();
             const activeSong = appState.songs[appState.currentSongId];
             if (duration && duration > 0 && activeSong) {
                 activeSong.duration = duration;
-                renderTimeline(); 
+
+                if (activeSong.tempoRegions && activeSong.tempoRegions.length === 1 && activeSong.tempoRegions[0].endTime < duration && activeSong.tempoRegions[0].endTime % 10 === 0) {
+                     activeSong.tempoRegions[0].endTime = duration;
+                }
+                renderTimeline(true);
             }
+        } else if (event.data == YT.PlayerState.PAUSED || event.data == YT.PlayerState.ENDED) {
+            metronomeWorker.postMessage({ action: "stop" });
+            scheduledBeatsMap.clear();
         }
+    }
+
+    function getSnappedTime(currentTime, activeSong, snapThresholdSeconds = 1.5) {
+        if (!activeSong || !activeSong.tempoRegions || activeSong.tempoRegions.length === 0) {
+            return currentTime;
+        }
+
+        let closestTime = currentTime;
+        let minDelta = Infinity;
+
+        activeSong.tempoRegions.forEach(region => {
+            const beatDuration = 60 / region.bpm;
+            const measureDuration = beatDuration * region.beatsPerMeasure;
+
+            for (let t = region.startTime; t <= region.endTime; t += measureDuration) {
+                if (t > activeSong.duration) break;
+                
+                let delta = Math.abs(currentTime - t);
+                if (delta < minDelta) {
+                    minDelta = delta;
+                    closestTime = t;
+                }
+            }
+        });
+
+        if (minDelta <= snapThresholdSeconds) {
+            return closestTime;
+        }
+        return currentTime;
     }
 
     function extractVideoId(url) {
@@ -785,19 +1507,30 @@
         const placeholderBox = document.getElementById('video-placeholder-box');
         const playerEl = document.getElementById('player');
 
+        selectSection(null);
+        historyStack = []; 
+        scheduledBeatsMap.clear();
+        metronomeWorker.postMessage({ action: "stop" });
+
         if (!songId || !appState.songs[songId]) {
             appState.currentSongId = "";
             if (placeholderBox) placeholderBox.style.display = "flex";
             if (playerEl) playerEl.style.display = "none";
             if (player && player.stopVideo) player.stopVideo();
+            document.getElementById('current-bpm-display').innerText = "-- BPM, -/-";
             renderTimeline();
             return;
         }
 
         appState.currentSongId = songId;
         const activeSong = appState.songs[songId];
+
+        if (!activeSong.tempoRegions || activeSong.tempoRegions.length === 0) {
+             activeSong.tempoRegions = [{ id: "t1", bpm: 120, beatsPerMeasure: 4, startTime: 0, endTime: activeSong.duration || 300 }];
+        }
+
         const videoId = extractVideoId(activeSong.url);
-        
+
         if (videoId) {
             if (placeholderBox) placeholderBox.style.display = "none";
             if (playerEl) playerEl.style.display = "block";
@@ -805,7 +1538,6 @@
                 player.loadVideoById(videoId);
             }
         } else {
-            // Display gray box container if song track doesn't contain valid video URL coordinates
             if (placeholderBox) placeholderBox.style.display = "flex";
             if (playerEl) playerEl.style.display = "none";
             if (player && player.stopVideo) {
@@ -813,13 +1545,13 @@
             }
         }
 
-        renderTimeline();
+        renderTimeline(true);
     }
 
     // --- Playback and Tracking ---
     function startPlayheadTracker() {
         if (playheadInterval) clearInterval(playheadInterval);
-        
+
         playheadInterval = setInterval(() => {
             const activeSong = appState.songs[appState.currentSongId];
             if (!activeSong) return;
@@ -828,20 +1560,62 @@
                 const currentTime = player.getCurrentTime();
                 let dur = player.getDuration();
                 if (dur > 0) activeSong.duration = dur;
-                
+
                 const percentage = (currentTime / activeSong.duration) * 100;
                 document.getElementById('playhead').style.left = Math.min(percentage, 100) + '%';
-                
+
                 updateLyrics(currentTime);
+                updateBpmDisplay(currentTime, activeSong);
+
+                // Handle looping mechanism
+                if (isLooping && player.getPlayerState() === YT.PlayerState.PLAYING) {
+                    let minTime, maxTime;
+                    if (selectedSectionIds.size > 0) {
+                        minTime = Infinity;
+                        maxTime = -Infinity;
+                        activeSong.sections.forEach(s => {
+                            if (selectedSectionIds.has(s.id)) {
+                                if (s.startTime < minTime) minTime = s.startTime;
+                                if (s.endTime > maxTime) maxTime = s.endTime;
+                            }
+                        });
+                    } else {
+                        minTime = 0;
+                        maxTime = activeSong.duration;
+                    }
+                    if (currentTime >= maxTime - 0.15) {
+                        player.seekTo(minTime, true);
+                    } else if (selectedSectionIds.size > 0 && currentTime < minTime - 0.5) {
+                        player.seekTo(minTime, true);
+                    }
+                }
             }
         }, 100);
     }
 
+    function updateBpmDisplay(currentTime, activeSong) {
+        const display = document.getElementById('current-bpm-display');
+        if (!activeSong.tempoRegions || activeSong.tempoRegions.length === 0) {
+            display.innerText = "-- BPM, -/-";
+            return;
+        }
+
+        let currentRegion = activeSong.tempoRegions.find(r => currentTime >= r.startTime && currentTime <= r.endTime);
+        if (!currentRegion && activeSong.tempoRegions.length > 0) {
+             if (currentTime < activeSong.tempoRegions[0].startTime) currentRegion = activeSong.tempoRegions[0];
+             else currentRegion = activeSong.tempoRegions[activeSong.tempoRegions.length - 1];
+        }
+
+        if (currentRegion) {
+            display.innerText = `${currentRegion.bpm} BPM`;
+        }
+    }
+
     function formatColoredLyrics(text, color) {
         if (!text || text.trim() === "") return "<em>(No lyrics provided for this section)</em>";
-        
+
         const words = text.trim().split(/\s+/);
-        
+
         if (words.length <= 6) {
             return `<span class="highlighted-word" style="color: ${color};">${text}</span>`;
         }
@@ -864,7 +1638,7 @@
         }
 
         let currentSection = activeSong.sections.find(s => currentTime >= s.startTime && currentTime < s.endTime);
-        
+
         if (currentSection) {
             lyricsDisplay.innerHTML = formatColoredLyrics(currentSection.lyrics, currentSection.color);
         } else {
@@ -878,7 +1652,7 @@
         const dropdown = document.getElementById('song-playlist-dropdown');
         const manageBtn = document.getElementById('manage-songs-trigger');
         const editBtn = document.getElementById('toggle-edit-btn');
-        
+
         wrapper.innerHTML = "";
         if (appState.isEditMode) {
             const input = document.createElement('input');
@@ -931,6 +1705,20 @@
         }
     }
 
+    let isFullscreen = false;
+    function toggleFullscreen() {
+        isFullscreen = !isFullscreen;
+        document.body.classList.toggle('fullscreen-mode', isFullscreen);
+        document.getElementById('fs-icon-expand').style.display = isFullscreen ? 'none' : 'block';
+        document.getElementById('fs-icon-collapse').style.display = isFullscreen ? 'block' : 'none';
+        lastRenderedTimelineState = "";
+        renderTimeline(true);
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && isFullscreen) toggleFullscreen();
+    });
+
     window.addEventListener('click', () => {
         document.getElementById('hamburger-menu-box').style.display = "none";
     });
@@ -947,10 +1735,11 @@
                 title: s.title,
                 url: s.url,
                 duration: s.duration,
-                sections: [...s.sections]
+                sections: [...s.sections],
+                tempoRegions: s.tempoRegions ? JSON.parse(JSON.stringify(s.tempoRegions)) : []
             });
         });
-        
+
         renderSongManagerRows();
         document.getElementById('songs-manager-modal').style.display = "flex";
     }
@@ -1010,17 +1799,18 @@
             title: "New Song Track",
             url: "",
             duration: 300,
-            sections: []
+            sections: [],
+            tempoRegions: [{ id: "t1", bpm: 120, beatsPerMeasure: 4, startTime: 0, endTime: 300 }]
         });
         renderSongManagerRows();
-        
+
         const container = document.getElementById('song-manager-rows-container');
         setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
     }
 
     function saveSongsManagerChanges() {
         const newSongsDict = {};
-        
+
         for (let i = 0; i < localSongEditList.length; i++) {
             const s = localSongEditList[i];
             if (!s.title.trim()) {
@@ -1046,33 +1836,247 @@
         switchSongTrack(appState.currentSongId);
     }
 
-    // --- Timeline Rendering ---
-    function renderTimeline() {
-        const timeline = document.getElementById('timeline');
-        const bars = timeline.querySelectorAll('.section-bar');
-        bars.forEach(bar => bar.remove());
+    // --- Tempo & Metronome Manager Dialog ---
+    let localTempoEditList = [];
 
+    function openTempoModal() {
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong) {
+            alert("Select a song first.");
+            return;
+        }
+
+        localTempoEditList = activeSong.tempoRegions ? JSON.parse(JSON.stringify(activeSong.tempoRegions)) : [];
+        if(localTempoEditList.length === 0) {
+            localTempoEditList.push({ id: "t1", bpm: 120, beatsPerMeasure: 4, startTime: 0, endTime: activeSong.duration || 300 });
+        }
+
+        renderTempoRows();
+        document.getElementById('tempo-modal').style.display = "flex";
+    }
+
+    function closeTempoModal() {
+        document.getElementById('tempo-modal').style.display = "none";
+    }
+
+    function renderTempoRows() {
+        const container = document.getElementById('tempo-rows-container');
+        container.innerHTML = "";
+
+        localTempoEditList.forEach((region, index) => {
+            const row = document.createElement('div');
+            row.className = "tempo-manager-row";
+
+            // BPM
+            const bpmCol = document.createElement('div');
+            bpmCol.className = 'tempo-col';
+            bpmCol.innerHTML = `<span>BPM</span>`;
+            const bpmInput = document.createElement('input');
+            bpmInput.type = "number";
+            bpmInput.min = "10";
+            bpmInput.value = region.bpm;
+            bpmInput.oninput = (e) => { region.bpm = parseFloat(e.target.value) || 120; };
+            bpmCol.appendChild(bpmInput);
+
+            // Beats per Measure
+            const beatsCol = document.createElement('div');
+            beatsCol.className = 'tempo-col';
+            beatsCol.innerHTML = `<span>Beats/Measure (e.g., 4)</span>`;
+            const beatsInput = document.createElement('input');
+            beatsInput.type = "number";
+            beatsInput.min = "1";
+            beatsInput.value = region.beatsPerMeasure;
+            beatsInput.oninput = (e) => { region.beatsPerMeasure = parseInt(e.target.value) || 4; };
+            beatsCol.appendChild(beatsInput);
+
+            // Start Time
+            const startCol = document.createElement('div');
+            startCol.className = 'tempo-col';
+            startCol.innerHTML = `<span>Start Time (s)</span>`;
+            const startInput = document.createElement('input');
+            startInput.type = "number";
+            // Removed min constraint to allow negative starting points
+            startInput.step = "0.1";
+            startInput.value = region.startTime;
+            startInput.oninput = (e) => { region.startTime = parseFloat(e.target.value) || 0; };
+            startCol.appendChild(startInput);
+
+            // End Time
+            const endCol = document.createElement('div');
+            endCol.className = 'tempo-col';
+            endCol.innerHTML = `<span>End Time (s)</span>`;
+            const endInput = document.createElement('input');
+            endInput.type = "number";
+            endInput.step = "0.1";
+            endInput.value = region.endTime;
+            endInput.oninput = (e) => { region.endTime = parseFloat(e.target.value) || 300; };
+            endCol.appendChild(endInput);
+
+            // Delete Action
+            const delBtn = document.createElement('button');
+            delBtn.className = "danger";
+            delBtn.innerText = "Delete";
+            delBtn.style.marginTop = "18px"; 
+            delBtn.onclick = () => {
+                localTempoEditList.splice(index, 1);
+                renderTempoRows();
+            };
+
+            row.appendChild(bpmCol);
+            row.appendChild(beatsCol);
+            row.appendChild(startCol);
+            row.appendChild(endCol);
+            row.appendChild(delBtn);
+            container.appendChild(row);
+        });
+    }
+
+    function addTempoRow() {
+        const activeSong = appState.songs[appState.currentSongId];
+        let lastEndTime = 0;
+        if(localTempoEditList.length > 0) {
+             lastEndTime = localTempoEditList[localTempoEditList.length - 1].endTime;
+        }
+
+        localTempoEditList.push({
+            id: "t_" + Date.now(),
+            bpm: 120,
+            beatsPerMeasure: 4,
+            startTime: lastEndTime,
+            endTime: activeSong ? activeSong.duration : 300
+        });
+        renderTempoRows();
+
+        const container = document.getElementById('tempo-rows-container');
+        setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
+    }
+
+    function saveTempoSettings() {
         const activeSong = appState.songs[appState.currentSongId];
         if (!activeSong) return;
 
-        activeSong.sections.sort((a, b) => a.startTime - b.startTime);
+        saveStateToHistory(); 
 
-        activeSong.sections.forEach((section, index) => {
+        localTempoEditList.sort((a,b) => a.startTime - b.startTime);
+        activeSong.tempoRegions = localTempoEditList;
+
+        closeTempoModal();
+        scheduledBeatsMap.clear();
+        renderTimeline(true); 
+
+        if (player && player.getCurrentTime) {
+            updateBpmDisplay(player.getCurrentTime(), activeSong);
+        }
+    }
+
+    // --- Hypermeasure + Measure Grid Rendering ---
+    function renderGridLines() {
+        const gridContainer = document.getElementById('timeline-grid');
+        gridContainer.innerHTML = '';
+        const activeSong = appState.songs[appState.currentSongId];
+
+        if (!activeSong || !activeSong.tempoRegions || activeSong.tempoRegions.length === 0) return;
+
+        let hypermeasureCounter = 0;
+
+        activeSong.tempoRegions.forEach(region => {
+            const beatDuration = 60 / region.bpm;
+            const measureDuration = beatDuration * region.beatsPerMeasure;
+
+            let measureIndex = 0;
+            for (let t = region.startTime; t <= region.endTime + 0.001; t += measureDuration) {
+                if (t > activeSong.duration) break;
+
+                const isHypermeasure = (measureIndex % 4 === 0);
+                const leftPercent = (t / activeSong.duration) * 100;
+
+                // Even for negative times, we process to maintain correct count, but it will render off-screen cleanly
+                if (isHypermeasure) {
+                    hypermeasureCounter++;
+
+                    const line = document.createElement('div');
+                    line.className = 'grid-hypermeasure-line';
+                    line.style.left = leftPercent + '%';
+
+                    const label = document.createElement('div');
+                    label.className = 'grid-line-label';
+                    label.innerText = hypermeasureCounter.toString();
+                    label.style.left = leftPercent + '%';
+
+                    gridContainer.appendChild(line);
+                    gridContainer.appendChild(label);
+                } else {
+                    const line = document.createElement('div');
+                    line.className = 'grid-measure-line';
+                    line.style.left = leftPercent + '%';
+                    gridContainer.appendChild(line);
+                }
+
+                measureIndex++;
+            }
+        });
+    }
+
+    // --- Timeline Rendering ---
+    function renderTimeline(forceRebuildDom = false) {
+        const timeline = document.getElementById('timeline');
+        const activeSong = appState.songs[appState.currentSongId];
+        if (!activeSong) {
+            const bars = timeline.querySelectorAll('.section-bar');
+            bars.forEach(bar => bar.remove());
+            document.getElementById('timeline-grid').innerHTML = '';
+            return;
+        }
+
+        if (forceRebuildDom || lastRenderedTimelineState === "") {
+             renderGridLines();
+        }
+
+        const currentStateString = activeSong.sections.map(s => `${s.id}-${appState.isEditMode}-${selectedSectionIds.has(s.id)}`).join(',');
+
+        if (currentStateString === lastRenderedTimelineState && !forceRebuildDom) {
+            activeSong.sections.forEach(section => {
+                const bar = document.getElementById(`section-bar-${section.id}`);
+                if (bar) {
+                    if (isDragging && dragMode === 'move' && selectedSectionIds.has(section.id)) {
+                        return; // Let mouse dragging handle positions
+                    }
+                    const leftPercent = (section.startTime / activeSong.duration) * 100;
+                    const widthPercent = ((section.endTime - section.startTime) / activeSong.duration) * 100;
+                    bar.style.left = leftPercent + '%';
+                    bar.style.width = widthPercent + '%';
+
+                    const currentLevel = section.heightLevel !== undefined ? parseInt(section.heightLevel) : 0;
+                    const verticalShift = currentLevel * -15;
+                    bar.style.transform = `translateY(${verticalShift}px)`;
+                }
+            });
+            return;
+        }
+
+        lastRenderedTimelineState = currentStateString;
+        renderGridLines(); 
+
+        const bars = timeline.querySelectorAll('.section-bar');
+        bars.forEach(bar => bar.remove());
+
+        activeSong.sections.forEach((section) => {
             const bar = document.createElement('div');
             bar.className = 'section-bar';
+            bar.id = `section-bar-${section.id}`;
             bar.style.backgroundColor = section.color;
-            
+            bar.setAttribute('title', section.name); 
+
             const leftPercent = (section.startTime / activeSong.duration) * 100;
             const widthPercent = ((section.endTime - section.startTime) / activeSong.duration) * 100;
-            
+
             bar.style.left = leftPercent + '%';
             bar.style.width = widthPercent + '%';
-            
-            // Inverted logic calculation: Positive values shift UP on layout grid, Negative values shift DOWN
+
             const currentLevel = section.heightLevel !== undefined ? parseInt(section.heightLevel) : 0;
-            const verticalShift = currentLevel * -15; 
+            const verticalShift = currentLevel * -15;
             bar.style.transform = `translateY(${verticalShift}px)`;
-            
+
             const wrapper = document.createElement('div');
             wrapper.className = 'section-content-wrapper';
 
@@ -1081,38 +2085,155 @@
             label.innerText = section.name;
             wrapper.appendChild(label);
 
-            bar.onclick = (e) => {
-                if (player && player.seekTo && document.getElementById('player').style.display !== "none") {
-                    player.seekTo(section.startTime, true);
+            bar.onmousedown = (e) => {
+                if (e.target.classList.contains('resize-handle') || e.target.classList.contains('edit-gear-btn')) {
+                    return;
+                }
+
+                e.stopPropagation();
+                if (appState.isEditMode) {
+                    if (!selectedSectionIds.has(section.id)) {
+                        selectSection(section.id, e.shiftKey);
+                    }
+                    isDragging = true;
+                    dragSectionId = section.id;
+                    dragMode = 'move';
+                    
+                    selectedSectionIds.forEach(id => {
+                        const el = document.getElementById(`section-bar-${id}`);
+                        if(el) el.classList.add('is-moving');
+                    });
+
+                    const rect = timeline.getBoundingClientRect();
+                    const clickXRelative = (e.clientX - rect.left) / rect.width;
+                    const clickTime = clickXRelative * activeSong.duration;
+                    dragStartOffsetSeconds = clickTime - section.startTime;
+                } else {
+                    // Non-edit mode: select/deselect for looping, and seek
+                    if (selectedSectionIds.has(section.id)) {
+                        if (e.shiftKey) {
+                            selectedSectionIds.delete(section.id);
+                        } else {
+                            selectedSectionIds.clear();
+                        }
+                    } else {
+                        if (!e.shiftKey) selectedSectionIds.clear();
+                        selectedSectionIds.add(section.id);
+                    }
+                    if (isLooping) {
+                        document.getElementById('loop-btn-label').textContent = selectedSectionIds.size > 0 ? 'Loop On' : 'Loop Song';
+                    }
+                    renderTimeline(true);
+                    if (player && player.seekTo && document.getElementById('player').style.display !== "none") {
+                        player.seekTo(section.startTime, true);
+                    }
+                }
+            };
+
+            bar.ontouchstart = (e) => {
+                if (e.target.classList.contains('resize-handle') || e.target.classList.contains('edit-gear-btn')) {
+                    return;
+                }
+
+                e.stopPropagation();
+                if (appState.isEditMode && e.touches.length > 0) {
+                    if (!selectedSectionIds.has(section.id)) {
+                        selectSection(section.id, false);
+                    }
+                    isDragging = true;
+                    dragSectionId = section.id;
+                    dragMode = 'move';
+                    
+                    selectedSectionIds.forEach(id => {
+                        const el = document.getElementById(`section-bar-${id}`);
+                        if(el) el.classList.add('is-moving');
+                    });
+
+                    const rect = timeline.getBoundingClientRect();
+                    const clickXRelative = (e.touches[0].clientX - rect.left) / rect.width;
+                    const clickTime = clickXRelative * activeSong.duration;
+                    dragStartOffsetSeconds = clickTime - section.startTime;
+                } else {
+                    // Non-edit mode touch: toggle selection for looping
+                    if (selectedSectionIds.has(section.id)) {
+                        selectedSectionIds.clear();
+                    } else {
+                        selectedSectionIds.clear();
+                        selectedSectionIds.add(section.id);
+                    }
+                    if (isLooping) {
+                        document.getElementById('loop-btn-label').textContent = selectedSectionIds.size > 0 ? 'Loop On' : 'Loop Song';
+                    }
+                    renderTimeline(true);
                 }
             };
 
             if (appState.isEditMode) {
-                const editBtn = document.createElement('button');
-                editBtn.className = 'edit-gear-btn';
-                editBtn.innerText = "Edit";
-                editBtn.onclick = (e) => {
-                    e.stopPropagation(); 
-                    openModal(section.id);
-                };
-                wrapper.appendChild(editBtn);
+                if (selectedSectionIds.has(section.id)) {
+                    bar.classList.add('selected');
+                    
+                    // Attach edit gear primarily if only one is selected to avoid clutter
+                    if (selectedSectionIds.size === 1) {
+                        const editBtn = document.createElement('button');
+                        editBtn.className = 'edit-gear-btn';
+                        editBtn.innerText = "Edit";
 
-                const handle = document.createElement('div');
-                handle.className = 'resize-handle';
-                
-                handle.onmousedown = (e) => {
-                    e.stopPropagation(); 
-                    isDragging = true;
-                    dragSectionId = section.id;
-                };
-                
-                handle.ontouchstart = (e) => {
+                        if (currentLevel >= 0) {
+                            editBtn.classList.add('float-bottom');
+                        } else {
+                            editBtn.classList.add('float-top');
+                        }
+
+                        editBtn.onmousedown = (e) => e.stopPropagation();
+                        editBtn.ontouchstart = (e) => e.stopPropagation();
+                        editBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            openModal(section.id);
+                        };
+                        bar.appendChild(editBtn);
+                    }
+                }
+
+                const handleLeft = document.createElement('div');
+                handleLeft.className = 'resize-handle resize-left';
+                handleLeft.onmousedown = (e) => {
                     e.stopPropagation();
+                    selectSection(section.id);
                     isDragging = true;
                     dragSectionId = section.id;
+                    dragMode = 'resize-left';
                 };
+                handleLeft.ontouchstart = (e) => {
+                    e.stopPropagation();
+                    selectSection(section.id);
+                    isDragging = true;
+                    dragSectionId = section.id;
+                    dragMode = 'resize-left';
+                };
+                bar.appendChild(handleLeft);
 
-                bar.appendChild(handle);
+                const handleRight = document.createElement('div');
+                handleRight.className = 'resize-handle resize-right';
+                handleRight.onmousedown = (e) => {
+                    e.stopPropagation();
+                    selectSection(section.id);
+                    isDragging = true;
+                    dragSectionId = section.id;
+                    dragMode = 'resize-right';
+                };
+                handleRight.ontouchstart = (e) => {
+                    e.stopPropagation();
+                    selectSection(section.id);
+                    isDragging = true;
+                    dragSectionId = section.id;
+                    dragMode = 'resize-right';
+                };
+                bar.appendChild(handleRight);
+            }
+
+            // Apply selected highlight in non-edit mode too (for loop targeting)
+            if (!appState.isEditMode && selectedSectionIds.has(section.id)) {
+                bar.classList.add('selected');
             }
 
             bar.appendChild(wrapper);
@@ -1120,59 +2241,153 @@
         });
     }
 
-    // --- Drag Controls ---
+    // --- Dynamic Sliding / Ripple Animation Drag Logic ---
     function setupGlobalDragEvents() {
         const handleMove = (clientX) => {
             if (!isDragging || !dragSectionId) return;
 
+            if (!hasModifiedDuringDrag) {
+                saveStateToHistory();
+                hasModifiedDuringDrag = true;
+            }
+
             const timeline = document.getElementById('timeline');
             const rect = timeline.getBoundingClientRect();
-            
+
             const activeSong = appState.songs[appState.currentSongId];
             if (!activeSong) return;
 
             let relativeX = (clientX - rect.left) / rect.width;
-            relativeX = Math.max(0, Math.min(1, relativeX)); 
-            
-            const calculatedTime = Math.round((relativeX * activeSong.duration) * 10) / 10; 
-            
+            relativeX = Math.max(0, Math.min(1, relativeX));
+            let calculatedTime = relativeX * activeSong.duration;
+
             const currentIdx = activeSong.sections.findIndex(s => s.id === dragSectionId);
-            if (currentIdx !== -1) {
-                const currentSection = activeSong.sections[currentIdx];
-                const nextSection = activeSong.sections[currentIdx + 1];
+            if (currentIdx === -1) return;
+            const primarySection = activeSong.sections[currentIdx];
 
-                let minBound = currentSection.startTime + 0.5; 
-                let maxBound = activeSong.duration;
+            if (dragMode === 'resize-right') {
+                let nextSection = activeSong.sections[currentIdx + 1];
+                let minDuration = 0.5;
 
+                calculatedTime = getSnappedTime(calculatedTime, activeSong, 1.5);
+
+                let maxTime = nextSection ? nextSection.endTime - minDuration : activeSong.duration;
+                let minTime = primarySection.startTime + minDuration;
+
+                let newTime = Math.max(minTime, Math.min(maxTime, calculatedTime));
+
+                primarySection.endTime = newTime;
                 if (nextSection) {
-                    maxBound = nextSection.endTime - 0.5; 
+                    nextSection.startTime = newTime;
                 }
 
-                if (calculatedTime >= minBound && calculatedTime <= maxBound) {
-                    currentSection.endTime = calculatedTime;
-                    
-                    if (nextSection) {
-                        nextSection.startTime = calculatedTime;
-                    }
-                    
-                    renderTimeline();
+                renderTimeline();
+            }
+            else if (dragMode === 'resize-left') {
+                let prevSection = activeSong.sections[currentIdx - 1];
+                let minDuration = 0.5;
+
+                calculatedTime = getSnappedTime(calculatedTime, activeSong, 1.5);
+
+                let minTime = prevSection ? prevSection.startTime + minDuration : 0;
+                let maxTime = primarySection.endTime - minDuration;
+
+                let newTime = Math.max(minTime, Math.min(maxTime, calculatedTime));
+
+                primarySection.startTime = newTime;
+                if (prevSection) {
+                    prevSection.endTime = newTime;
                 }
+
+                renderTimeline();
+            }
+            else if (dragMode === 'move') {
+                let dragDuration = primarySection.endTime - primarySection.startTime;
+                let desiredStart = calculatedTime - dragStartOffsetSeconds;
+                
+                // Allow moving multiple together, maintaining their block structure
+                let draggedSections = activeSong.sections.filter(s => selectedSectionIds.has(s.id));
+                let temporaryPool = activeSong.sections.filter(s => !selectedSectionIds.has(s.id));
+
+                let targetCenterTime = desiredStart + (dragDuration / 2);
+
+                let insertionIndex = 0;
+                while (insertionIndex < temporaryPool.length) {
+                    let s = temporaryPool[insertionIndex];
+                    let mid = s.startTime + ((s.endTime - s.startTime) / 2);
+                    if (targetCenterTime > mid) {
+                        insertionIndex++;
+                    } else {
+                        break;
+                    }
+                }
+
+                temporaryPool.splice(insertionIndex, 0, ...draggedSections);
+
+                let checkOrderChange = temporaryPool.map(s => s.id).join(',');
+                let existingOrderChange = activeSong.sections.map(s => s.id).join(',');
+
+                if (checkOrderChange !== existingOrderChange) {
+                    activeSong.sections = temporaryPool;
+                }
+
+                let currentPointer = 0;
+                activeSong.sections.forEach(s => {
+                    let d = s.endTime - s.startTime;
+                    // Provide real-time offset styling tracking to dragged sections
+                    if (selectedSectionIds.has(s.id)) {
+                        const movingBarEl = document.getElementById(`section-bar-${s.id}`);
+                        if (movingBarEl) {
+                            let shiftAmount = desiredStart - primarySection.startTime;
+                            let visualStart = s.startTime + shiftAmount;
+                            const pctLeft = (visualStart / activeSong.duration) * 100;
+                            movingBarEl.style.left = pctLeft + '%';
+                        }
+                    }
+
+                    s.startTime = currentPointer;
+                    s.endTime = currentPointer + d;
+                    currentPointer = s.endTime;
+                });
+
+                renderTimeline();
             }
         };
 
-        window.onmousemove = (e) => handleMove(e.clientX);
+        window.onmousemove = (e) => {
+            if (e.clientX !== undefined && !selectionBox.active) handleMove(e.clientX);
+        };
+
         window.ontouchmove = (e) => {
             if(e.touches.length > 0) handleMove(e.touches[0].clientX);
         };
 
         const handleStop = () => {
+            if (isPlacingDuplicate) return;
+
             if(isDragging) {
                 isDragging = false;
+                hasModifiedDuringDrag = false;
+
+                selectedSectionIds.forEach(id => {
+                    const movingBarEl = document.getElementById(`section-bar-${id}`);
+                    if (movingBarEl) movingBarEl.classList.remove('is-moving');
+                });
+
                 dragSectionId = null;
+                dragMode = null;
+
                 const activeSong = appState.songs[appState.currentSongId];
                 if (activeSong) {
-                    activeSong.sections.sort((a, b) => a.startTime - b.startTime);
+                    let currentPointer = 0;
+                    activeSong.sections.forEach(s => {
+                        let d = s.endTime - s.startTime;
+                        s.startTime = currentPointer;
+                        s.endTime = currentPointer + d;
+                        currentPointer = s.endTime;
+                    });
                 }
+                renderTimeline(true);
             }
         };
 
@@ -1183,13 +2398,23 @@
     // --- Global Keyboard Controls ---
     function setupGlobalKeyboardShortcuts() {
         window.addEventListener('keydown', function(e) {
-            // Ignore keystrokes when working inside text inputs or textareas to prevent corruption
             const targetTag = e.target.tagName.toLowerCase();
             if (targetTag === 'input' || targetTag === 'textarea' || e.target.isContentEditable) {
                 return;
             }
 
-            // Confirm player is loaded, running, and visible on page
+            if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyD')) {
+                e.preventDefault();
+                triggerDuplicate();
+                return;
+            }
+
+            if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyZ')) {
+                e.preventDefault();
+                triggerUndo();
+                return;
+            }
+
             if (!player || typeof player.getPlayerState !== 'function' || document.getElementById('player').style.display === "none") {
                 return;
             }
@@ -1199,7 +2424,7 @@
             switch (e.code) {
                 case 'Space':
                 case 'KeyK':
-                    e.preventDefault(); // Stop native page layout jumping/scrolling
+                    e.preventDefault();
                     if (currentState === YT.PlayerState.PLAYING) {
                         player.pauseVideo();
                     } else {
@@ -1238,14 +2463,30 @@
     function toggleEditMode() {
         appState.isEditMode = !appState.isEditMode;
         const addBtn = document.getElementById('add-section-btn');
+        const dupBtn = document.getElementById('duplicate-section-btn');
+        const undoBtn = document.getElementById('undo-btn');
+
+        if (!appState.isEditMode) {
+            selectSection(null);
+            if (isPlacingDuplicate) dropDuplicate(null);
+        }
 
         if (appState.isEditMode && appState.currentSongId) {
             addBtn.style.display = "inline-block";
+            dupBtn.style.display = "inline-block";
+            undoBtn.style.display = "inline-block";
         } else {
             addBtn.style.display = "none";
+            dupBtn.style.display = "none";
+            undoBtn.style.display = "none";
         }
         refreshSetInterfaceHeader();
-        renderTimeline();
+        renderTimeline(true);
+    }
+
+    function snapManualSectionVal(val) {
+        const activeSong = appState.songs[appState.currentSongId];
+        return getSnappedTime(val, activeSong, 1.0);
     }
 
     function openModal(sectionId = null) {
@@ -1253,37 +2494,37 @@
         const deleteBtn = document.getElementById('delete-btn');
         const activeSong = appState.songs[appState.currentSongId];
         if (!activeSong) return;
-        
+
         if (sectionId) {
             modalTitle.innerText = "Edit Section";
             deleteBtn.style.display = "block";
             const section = activeSong.sections.find(s => s.id === sectionId);
-            
+
             document.getElementById('section-id').value = section.id;
             document.getElementById('section-name').value = section.name;
-            document.getElementById('section-start').value = section.startTime;
-            document.getElementById('section-end').value = section.endTime;
+            document.getElementById('section-start').value = Math.round(section.startTime);
+            document.getElementById('section-end').value = Math.round(section.endTime);
             document.getElementById('section-color').value = section.color;
             document.getElementById('section-height-level').value = section.heightLevel !== undefined ? section.heightLevel : 0;
             document.getElementById('section-lyrics').value = section.lyrics;
         } else {
             modalTitle.innerText = "Add New Section";
             deleteBtn.style.display = "none";
-            
+
             document.getElementById('section-id').value = "";
             document.getElementById('section-name').value = "";
-            
+
             let lastEndTime = 0;
             if (activeSong.sections.length > 0) {
                 lastEndTime = Math.max(...activeSong.sections.map(s => s.endTime));
             }
-            document.getElementById('section-start').value = lastEndTime;
-            document.getElementById('section-end').value = lastEndTime + 10;
+            document.getElementById('section-start').value = Math.round(lastEndTime);
+            document.getElementById('section-end').value = Math.round(lastEndTime + 10);
             document.getElementById('section-color').value = "#e67e22";
             document.getElementById('section-height-level').value = "0";
             document.getElementById('section-lyrics').value = "";
         }
-        
+
         document.getElementById('edit-modal').style.display = "flex";
     }
 
@@ -1296,45 +2537,75 @@
         const activeSong = appState.songs[appState.currentSongId];
         if (!activeSong) return;
 
-        const newSection = {
-            id: idInput ? parseInt(idInput) : Date.now(),
-            name: document.getElementById('section-name').value || "Unnamed",
-            startTime: parseFloat(document.getElementById('section-start').value) || 0,
-            endTime: parseFloat(document.getElementById('section-end').value) || 0,
-            color: document.getElementById('section-color').value,
-            heightLevel: parseInt(document.getElementById('section-height-level').value) || 0,
-            lyrics: document.getElementById('section-lyrics').value
-        };
+        saveStateToHistory();
 
-        if (newSection.startTime >= newSection.endTime) {
-            alert("End time must be greater than start time.");
-            return;
-        }
-
-        if (idInput) {
-            const index = activeSong.sections.findIndex(s => s.id === parseInt(idInput));
-            if (index !== -1) activeSong.sections[index] = newSection;
-        } else {
-            activeSong.sections.push(newSection);
-        }
-
-        activeSong.sections.sort((a, b) => a.startTime - b.startTime);
+        let startVal = parseFloat(document.getElementById('section-start').value) || 0;
+        let endVal = parseFloat(document.getElementById('section-end').value) || 10;
         
+        startVal = snapManualSectionVal(startVal);
+        endVal = snapManualSectionVal(endVal);
+        
+        let duration = endVal - startVal;
+        if (duration < 0.5) duration = 10;
+
+        if (!idInput) {
+            let lastEndTime = activeSong.sections.length > 0 ? activeSong.sections[activeSong.sections.length - 1].endTime : 0;
+
+            const newSection = {
+                id: Date.now(),
+                name: document.getElementById('section-name').value || "Unnamed Section",
+                startTime: lastEndTime,
+                endTime: lastEndTime + duration,
+                color: document.getElementById('section-color').value,
+                heightLevel: parseInt(document.getElementById('section-height-level').value) || 0,
+                lyrics: document.getElementById('section-lyrics').value
+            };
+            activeSong.sections.push(newSection);
+        } else {
+            const index = activeSong.sections.findIndex(s => s.id === parseFloat(idInput));
+            if (index !== -1) {
+                activeSong.sections[index].name = document.getElementById('section-name').value || "Unnamed Section";
+                activeSong.sections[index].color = document.getElementById('section-color').value;
+                activeSong.sections[index].heightLevel = parseInt(document.getElementById('section-height-level').value) || 0;
+                activeSong.sections[index].lyrics = document.getElementById('section-lyrics').value;
+                activeSong.sections[index].endTime = activeSong.sections[index].startTime + duration;
+            }
+        }
+
         closeModal();
-        renderTimeline();
+
+        let currentPointer = 0;
+        activeSong.sections.forEach(s => {
+            let d = s.endTime - s.startTime;
+            s.startTime = currentPointer;
+            s.endTime = currentPointer + d;
+            currentPointer = s.endTime;
+        });
+
+        renderTimeline(true);
     }
 
     function deleteSection() {
         const idInput = document.getElementById('section-id').value;
         if (!idInput) return;
-        
+
         const activeSong = appState.songs[appState.currentSongId];
         if (!activeSong) return;
 
-        if (confirm("Are you sure you want to delete this section?")) {
-            activeSong.sections = activeSong.sections.filter(s => s.id !== parseInt(idInput));
+        if (confirm("Are you sure you want to delete this section? All following segments will ripple leftward to close the gap.")) {
+            saveStateToHistory();
+            activeSong.sections = activeSong.sections.filter(s => s.id !== parseFloat(idInput));
             closeModal();
-            renderTimeline();
+
+            let currentPointer = 0;
+            activeSong.sections.forEach(s => {
+                let d = s.endTime - s.startTime;
+                s.startTime = currentPointer;
+                s.endTime = currentPointer + d;
+                currentPointer = s.endTime;
+            });
+
+            renderTimeline(true);
         }
     }
 
@@ -1357,12 +2628,12 @@
     function loadFromFile(event) {
         const file = event.target.files[0];
         if (!file) return;
-        
+
         const reader = new FileReader();
         reader.onload = function(e) {
             try {
                 const loadedData = JSON.parse(e.target.result);
-                
+
                 if (loadedData.songs && typeof loadedData.songs === 'object') {
                     appState.setTitle = loadedData.setTitle || "Loaded Performance Set";
                     appState.songs = loadedData.songs;
@@ -1384,13 +2655,14 @@
                     return;
                 }
 
+                historyStack = []; 
                 refreshSetInterfaceHeader();
                 switchSongTrack(appState.currentSongId);
                 alert("Music set loaded successfully!");
             } catch (err) {
                 alert("Error parsing file. Ensure it is a valid execution tracking document.");
             }
-            document.getElementById('file-input').value = ""; 
+            document.getElementById('file-input').value = "";
         };
         reader.readAsText(file);
     }
@@ -1398,7 +2670,6 @@
     // Initial setups
     refreshSetInterfaceHeader();
     switchSongTrack(appState.currentSongId);
-    setupGlobalDragEvents();
 </script>
 
 </body>
